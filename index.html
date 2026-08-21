@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survei Kepuasan Masyarakat - UPTD SPF SMP NEGERI 3 Makassar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            800: '#1e3a8a',
+                            900: '#172554',
+                        },
+                        emerald: {
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .tab-btn.active {
+            border-bottom: 3px solid #2563eb;
+            color: #2563eb;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Header Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo & School Name -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('beranda')">
+                    <div class="w-12 h-12 bg-gradient-to-br from-brand-600 to-blue-800 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md shadow-brand-500/20">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">UPTD SPF SMP NEGERI 3 MAKASSAR</h1>
+                        <p class="text-xs text-brand-600 font-semibold tracking-wide uppercase">Sistem Survei Kepuasan Masyarakat (SKM)</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-4">
+                    <button id="nav-beranda" onclick="switchTab('beranda')" class="tab-btn active px-4 py-6 text-sm font-medium text-slate-600 hover:text-brand-600 transition duration-150 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                        Beranda
+                    </button>
+                    <button id="nav-survei" onclick="switchTab('survei')" class="tab-btn px-4 py-6 text-sm font-medium text-slate-600 hover:text-brand-600 transition duration-150 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                        Survei SKM
+                    </button>
+                    <button id="nav-refleksi" onclick="switchTab('refleksi')" class="tab-btn px-4 py-6 text-sm font-medium text-slate-600 hover:text-brand-600 transition duration-150 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        Refleksi & Tindak Lanjut
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-toggle" onclick="toggleMobileMenu()" class="p-2 rounded-lg text-slate-600 hover:text-brand-600 hover:bg-slate-100 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Nav Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-2 shadow-lg">
+            <button onclick="switchTab('beranda'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-3">
+                <span>🏠</span> Beranda
+            </button>
+            <button onclick="switchTab('survei'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-3">
+                <span>📝</span> Survei Kepuasan Masyarakat
+            </button>
+            <button onclick="switchTab('refleksi'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-3">
+                <span>📊</span> Refleksi dan Tindak Lanjut
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ========================================== -->
+        <!-- MENU 1: BERANDA -->
+        <!-- ========================================== -->
+        <section id="section-beranda" class="space-y-10">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-800 via-brand-700 to-indigo-900 text-white p-8 sm:p-12 shadow-xl">
+                <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+                    <svg class="w-96 h-96 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-2.75-1.435A1 1 0 011 11.855v-1.623a1 1 0 01.31-.835zm13.38 0a1 1 0 01.31.835v1.623a1 1 0 01-1.25.932 8.969 8.969 0 00-2.75 1.435V10.12l1.69-.723zM10 12.396l-3.327-1.426V14.5a7.001 7.001 0 006.654 0v-3.53L10 12.396z" clip-rule="evenodd"/></svg>
+                </div>
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-semibold tracking-wider text-blue-200 border border-white/20">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Smt Ganjil 2026/2027
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                        Survei Kepuasan Masyarakat
+                    </h1>
+                    <p class="text-base sm:text-lg text-blue-100 font-light leading-relaxed">
+                        Mewujudkan Pelayanan Pendidikan yang Berkualitas, Transparan, dan Berorientasi pada Kepuasan Masyarakat di <span class="font-semibold text-white">UPTD SPF SMP NEGERI 3 Makassar</span>.
+                    </p>
+                    <div class="pt-4 flex flex-wrap gap-4 items-center">
+                        <button onclick="switchTab('survei')" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-8 py-4 rounded-xl shadow-lg hover:shadow-amber-400/30 transform hover:-translate-y-0.5 transition duration-200 flex items-center gap-3">
+                            <span>📝</span> Mulai Survei Sekarang
+                        </button>
+                        <button onclick="switchTab('refleksi')" class="bg-white/10 hover:bg-white/20 text-white font-medium px-6 py-4 rounded-xl backdrop-blur-md border border-white/20 transition duration-200 flex items-center gap-2">
+                            <span>📊</span> Lihat Hasil IKM
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome & Purpose Message Banner -->
+            <div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start gap-6">
+                <div class="p-4 bg-brand-600 text-white rounded-2xl shrink-0">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h18.354"/></svg>
+                </div>
+                <div class="space-y-2">
+                    <h2 class="text-xl font-bold text-slate-900">Selamat Datang di Portal Survei SKM</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Aplikasi Survei Kepuasan Masyarakat (SKM) terhadap Penyelenggaraan Pendidikan merupakan media yang disediakan oleh <strong>UPTD SPF SMP NEGERI 3 Makassar</strong> untuk memperoleh masukan, penilaian, serta harapan masyarakat terhadap kualitas layanan pendidikan yang diberikan sekolah.
+                    </p>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Partisipasi Bapak/Ibu sangat berarti dalam mendukung peningkatan mutu layanan pendidikan yang profesional, transparan, akuntabel, dan berorientasi pada kepuasan masyarakat. Seluruh data yang diberikan akan dijaga kerahasiaannya dan hanya digunakan sebagai bahan evaluasi serta perbaikan layanan sekolah.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kartu Informasi Utama (4 Cards) -->
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                    <span class="w-2 h-7 bg-brand-600 rounded-full"></span> Informasi Penyelenggaraan
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Card 1: Profil Sekolah -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition duration-200 space-y-3">
+                        <div class="flex items-center gap-3 text-brand-600">
+                            <span class="text-2xl">🏫</span>
+                            <h3 class="text-lg font-bold text-slate-900">Profil UPTD SPF SMP NEGERI 3 Makassar</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            UPTD SPF SMP NEGERI 3 Makassar merupakan salah satu sekolah menengah pertama negeri yang berkomitmen memberikan layanan pendidikan berkualitas melalui pembelajaran yang inovatif, penguatan karakter peserta didik, pemanfaatan teknologi digital, serta pelayanan administrasi yang efektif dan responsif. Sekolah senantiasa mengembangkan budaya mutu dengan melibatkan seluruh warga sekolah dan masyarakat dalam menciptakan lingkungan belajar yang aman, nyaman, inklusif, serta mendukung perkembangan akademik maupun nonakademik peserta didik.
+                        </p>
+                    </div>
+
+                    <!-- Card 2: Tujuan Survei -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition duration-200 space-y-3">
+                        <div class="flex items-center gap-3 text-emerald-600">
+                            <span class="text-2xl">🎯</span>
+                            <h3 class="text-lg font-bold text-slate-900">Tujuan Survei Kepuasan Masyarakat</h3>
+                        </div>
+                        <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
+                            <li>Mengukur tingkat kepuasan masyarakat terhadap layanan pendidikan di UPTD SPF SMP NEGERI 3 Makassar.</li>
+                            <li>Mengetahui kelebihan dan kekurangan pelayanan yang diberikan sekolah.</li>
+                            <li>Mengidentifikasi kebutuhan serta harapan masyarakat terhadap peningkatan mutu layanan pendidikan.</li>
+                            <li>Menjadi dasar penyusunan program perbaikan dan pengembangan layanan sekolah.</li>
+                            <li>Mewujudkan tata kelola sekolah yang transparan, akuntabel, dan berorientasi pada pelayanan prima.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 3: Petunjuk Pengisian -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition duration-200 space-y-3">
+                        <div class="flex items-center gap-3 text-amber-600">
+                            <span class="text-2xl">📋</span>
+                            <h3 class="text-lg font-bold text-slate-900">Petunjuk Pengisian</h3>
+                        </div>
+                        <ol class="text-sm text-slate-600 space-y-2 list-decimal list-inside leading-relaxed">
+                            <li>Pilih kategori responden sesuai dengan status Anda.</li>
+                            <li>Bacalah setiap pertanyaan dengan saksama.</li>
+                            <li>Berikan penilaian sesuai dengan pengalaman yang sebenarnya.</li>
+                            <li>Tidak ada jawaban benar atau salah.</li>
+                            <li>Isilah kolom saran apabila memiliki masukan untuk sekolah.</li>
+                            <li>Pastikan seluruh pertanyaan telah dijawab sebelum menekan tombol <strong>Kirim</strong>.</li>
+                            <li>Pengisian survei membutuhkan waktu sekitar <strong>5–10 menit</strong>.</li>
+                        </ol>
+                    </div>
+
+                    <!-- Card 4: Dasar Hukum -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition duration-200 space-y-3">
+                        <div class="flex items-center gap-3 text-purple-600">
+                            <span class="text-2xl">⚖️</span>
+                            <h3 class="text-lg font-bold text-slate-900">Dasar Hukum</h3>
+                        </div>
+                        <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
+                            <li><strong>UU No. 20 Tahun 2003</strong> tentang Sistem Pendidikan Nasional.</li>
+                            <li><strong>UU No. 25 Tahun 2009</strong> tentang Pelayanan Publik.</li>
+                            <li><strong>PP No. 57 Tahun 2021</strong> tentang Standar Nasional Pendidikan beserta perubahannya.</li>
+                            <li><strong>PermenPANRB No. 14 Tahun 2017</strong> tentang Pedoman Penyusunan Survei Kepuasan Masyarakat Unit Penyelenggara Pelayanan Publik.</li>
+                            <li>Peraturan Permendikbudristek terkait penyelenggaraan pendidikan dasar & penjaminan mutu.</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Dashboard Statistik Singkat & Info Periode -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Info Periode & Responden -->
+                <div class="lg:col-span-1 bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-6 space-y-4 shadow-lg">
+                    <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+                        <h3 class="font-bold text-lg text-amber-400">Informasi Periode Survei</h3>
+                        <span class="px-2.5 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-medium rounded-full flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Sedang Dibuka
+                        </span>
+                    </div>
+
+                    <div class="space-y-2 text-sm text-slate-300">
+                        <p><strong class="text-white">Semester Ganjil:</strong> Juli – Desember 2026</p>
+                        <p><strong class="text-white">Semester Genap:</strong> Januari – Juni 2027</p>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-700">
+                        <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Target Responden:</h4>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-xs text-slate-300">Orang Tua/Wali</span>
+                            <span class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-xs text-slate-300">Peserta Didik</span>
+                            <span class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-xs text-slate-300">Guru & Tendik</span>
+                            <span class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-xs text-slate-300">Alumni</span>
+                            <span class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-xs text-slate-300">Masyarakat Umum</span>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-slate-800/80 rounded-xl text-xs text-slate-300 border border-slate-700 flex items-start gap-2">
+                        <span class="text-base">🔒</span>
+                        <span><strong>Kerahasiaan Data:</strong> Seluruh informasi yang diberikan responden bersifat rahasia dan diolah secara agregat.</span>
+                    </div>
+                </div>
+
+                <!-- Live Quick Stats -->
+                <div class="lg:col-span-2 grid grid-cols-2 sm:grid-cols-2 gap-4">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+                        <div class="text-slate-500 text-sm font-medium">Periode Survei Aktif</div>
+                        <div class="mt-4">
+                            <div class="text-xl sm:text-2xl font-bold text-slate-900">Smt Ganjil 2026/2027</div>
+                            <div class="text-xs text-emerald-600 font-semibold mt-1">✓ Aktif Sampai Des 2026</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+                        <div class="text-slate-500 text-sm font-medium">Total Responden Terdata</div>
+                        <div class="mt-4">
+                            <div id="stat-total-responden" class="text-3xl font-extrabold text-brand-600">0</div>
+                            <div class="text-xs text-slate-500 mt-1">Partisipasi Aktif Masyarakat</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+                        <div class="text-slate-500 text-sm font-medium">Nilai IKM (Konversi 100)</div>
+                        <div class="mt-4">
+                            <div id="stat-ikm-score" class="text-3xl font-extrabold text-emerald-600">0.00</div>
+                            <div id="stat-ikm-category" class="text-xs font-bold text-emerald-600 mt-1">Kategori: -</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+                        <div class="text-slate-500 text-sm font-medium">Persentase Kepuasan</div>
+                        <div class="mt-4">
+                            <div id="stat-satisfaction-pct" class="text-3xl font-extrabold text-purple-600">0%</div>
+                            <div class="text-xs text-slate-500 mt-1">Penilaian Sangat Baik & Baik</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action Bottom -->
+            <div class="bg-gradient-to-r from-amber-500 to-amber-600 rounded-3xl p-8 sm:p-10 text-slate-900 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-lg">
+                <div class="space-y-2 text-center sm:text-left">
+                    <h3 class="text-2xl font-bold">Mari Berpartisipasi!</h3>
+                    <p class="text-slate-900/80 text-sm max-w-xl">
+                        Pendapat Anda adalah bagian penting dalam meningkatkan kualitas pelayanan pendidikan di UPTD SPF SMP NEGERI 3 Makassar. Luangkan beberapa menit untuk mengisi survei demi kemajuan bersama.
+                    </p>
+                </div>
+                <button onclick="switchTab('survei')" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-8 py-4 rounded-xl shadow-xl transition duration-200 whitespace-nowrap flex items-center gap-2 transform hover:scale-105">
+                    <span>📝</span> Mulai Survei Sekarang
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- MENU 2: SURVEI KEPUASAN MASYARAKAT -->
+        <!-- ========================================== -->
+        <section id="section-survei" class="hidden space-y-8">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm space-y-8">
+                
+                <!-- Form Header -->
+                <div class="border-b border-slate-200 pb-6">
+                    <span class="px-3 py-1 bg-brand-100 text-brand-700 text-xs font-semibold rounded-full uppercase tracking-wider">Formulir Resmi SKM</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Formulir Survei Kepuasan Masyarakat</h2>
+                    <p class="text-slate-500 text-sm mt-1">Silakan lengkapi data profil serta berikan penilaian obyektif Anda sesuai dengan kondisi yang dialami.</p>
+                </div>
+
+                <form id="skmForm" onsubmit="handleFormSubmit(event)" class="space-y-10">
+
+                    <!-- BAGIAN 1: WAKTU & PROFIL RESPONDEN -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-6">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-3">
+                            <span class="w-7 h-7 bg-brand-600 text-white rounded-lg flex items-center justify-center text-sm font-bold">1</span>
+                            Data & Profil Responden
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                            <!-- Tanggal Survei -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-2">Tanggal Survei <span class="text-red-500">*</span></label>
+                                <input type="date" id="inputTanggal" required class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            </div>
+
+                            <!-- Jam Survei -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-2">Jam Survei <span class="text-red-500">*</span></label>
+                                <input type="time" id="inputJam" required class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            </div>
+
+                            <!-- Kategori Responden -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-2">Kategori Responden <span class="text-red-500">*</span></label>
+                                <select id="inputKategori" required class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                                    <option value="">-- Pilih Kategori --</option>
+                                    <option value="Orang Tua/Wali">Orang Tua / Wali Peserta Didik</option>
+                                    <option value="Peserta Didik">Peserta Didik (Siswa)</option>
+                                    <option value="Guru/Tendik">Guru & Tenaga Kependidikan</option>
+                                    <option value="Alumni">Alumni</option>
+                                    <option value="Masyarakat Umum">Masyarakat Umum / Mitra</option>
+                                </select>
+                            </div>
+
+                            <!-- Jenis Kelamin -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-2">Jenis Kelamin <span class="text-red-500">*</span></label>
+                                <div class="flex items-center gap-4 py-2">
+                                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                                        <input type="radio" name="inputJK" value="Laki-Laki" required class="w-4 h-4 text-brand-600 focus:ring-brand-500">
+                                        <span class="text-sm font-medium text-slate-700">Laki-Laki (L)</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                                        <input type="radio" name="inputJK" value="Perempuan" required class="w-4 h-4 text-brand-600 focus:ring-brand-500">
+                                        <span class="text-sm font-medium text-slate-700">Perempuan (P)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Usia -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-2">Usia (Tahun) <span class="text-red-500">*</span></label>
+                                <input type="number" id="inputUsia" min="10" max="90" placeholder="Contoh: 35" required class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            </div>
+
+                            <!-- Pendidikan -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-2">Pendidikan Terakhir <span class="text-red-500">*</span></label>
+                                <select id="inputPendidikan" required class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                                    <option value="">-- Pilih Pendidikan --</option>
+                                    <option value="SD">SD / Sederajat</option>
+                                    <option value="SMP">SMP / Sederajat</option>
+                                    <option value="SMA">SMA / SMK / Sederajat</option>
+                                    <option value="S1">Diploma / S1</option>
+                                    <option value="S2">Magister / S2</option>
+                                    <option value="S3">Doktor / S3</option>
+                                </select>
+                            </div>
+
+                            <!-- Pekerjaan -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-2">Pekerjaan <span class="text-red-500">*</span></label>
+                                <select id="inputPekerjaan" required class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                                    <option value="">-- Pilih Pekerjaan --</option>
+                                    <option value="PNS">PNS / ASN</option>
+                                    <option value="TNI">TNI</option>
+                                    <option value="POLRI">POLRI</option>
+                                    <option value="SWASTA">Pegawai Swasta</option>
+                                    <option value="WIRAUSAHA">Wirausaha / Wiraswasta</option>
+                                    <option value="LAINNYA">Lainnya (Pelajar / Ibu Rumah Tangga / dll)</option>
+                                </select>
+                            </div>
+
+                            <!-- Jenis Layanan yang Diterima -->
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-2">Jenis Layanan yang Diterima <span class="text-red-500">*</span></label>
+                                <input type="text" id="inputLayanan" placeholder="Contoh: Layanan PPDB, Surat Keterangan, Konsultasi Guru, Legalisir Ijazah, Sarpras" required class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- BAGIAN 2: PENDAPAT RESPONDEN TENTANG PELAYANAN (9 UNGKAP) -->
+                    <div class="space-y-6">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-3">
+                            <span class="w-7 h-7 bg-brand-600 text-white rounded-lg flex items-center justify-center text-sm font-bold">2</span>
+                            Pendapat Responden tentang Pelayanan Sekolah
+                        </h3>
+
+                        <div id="surveyQuestionsContainer" class="space-y-6">
+                            <!-- Pertanyaan survei akan dirender secara dinamis oleh JS agar bersih & terstruktur -->
+                        </div>
+                    </div>
+
+
+                    <!-- BAGIAN 3: SARAN / MASUKAN -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-7 h-7 bg-brand-600 text-white rounded-lg flex items-center justify-center text-sm font-bold">3</span>
+                            Saran / Masukan / Pendapat
+                        </h3>
+                        <p class="text-xs text-slate-500">Berikan komentar, kritik, atau masukan konstruktif untuk meningkatkan mutu pelayanan di UPTD SPF SMP NEGERI 3 Makassar.</p>
+                        <textarea id="inputSaran" rows="4" placeholder="Tuliskan saran atau masukan Anda di sini..." class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
+                    </div>
+
+                    <!-- Button Kirim -->
+                    <div class="flex justify-end gap-4 pt-4 border-t border-slate-200">
+                        <button type="reset" class="px-6 py-3 rounded-xl border border-slate-300 text-slate-600 font-medium text-sm hover:bg-slate-100 transition">Reset Form</button>
+                        <button type="submit" class="px-8 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-lg shadow-brand-500/30 transition duration-200 flex items-center gap-2">
+                            <span>🚀</span> Kirim Respon Survei
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- MENU 3: REFLEKSI DAN TINDAK LANJUT -->
+        <!-- ========================================== -->
+        <section id="section-refleksi" class="hidden space-y-8">
+            
+            <!-- Filter Semester & Export Bar -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Dashboard Refleksi & Tindak Lanjut</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Analisis Indeks Kepuasan Masyarakat (IKM) berdasarkan PermenPANRB No. 14 Tahun 2017</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+                    <label class="text-xs font-semibold text-slate-600 uppercase">Periode:</label>
+                    <select id="filterPeriode" onchange="renderDashboard()" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-brand-500">
+                        <option value="ALL">Semua Periode</option>
+                        <option value="2026-GANJIL" selected>Semester Ganjil 2026/2027</option>
+                        <option value="2025-GENAP">Semester Genap 2025/2026</option>
+                        <option value="2025-GANJIL">Semester Ganjil 2025/2026</option>
+                    </select>
+                    <button onclick="seedSampleData()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition border border-slate-200">
+                        🔄 Muat Sample Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Top Summary Cards (IKM Index, Quality Category, Total Responden, Overall Satisfaction) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card Nilai IKM -->
+                <div class="bg-gradient-to-br from-brand-600 to-brand-800 text-white p-6 rounded-2xl shadow-lg space-y-2">
+                    <span class="text-xs uppercase font-semibold text-blue-200">Nilai IKM (Skala 100)</span>
+                    <div id="dash-ikm-score" class="text-4xl font-extrabold">0.00</div>
+                    <div class="text-xs text-blue-100 pt-1 border-t border-blue-400/30">Rumus Konversi PermenPANRB</div>
+                </div>
+
+                <!-- Card Mutu Pelayanan -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <span class="text-xs uppercase font-semibold text-slate-500">Mutu Pelayanan</span>
+                    <div id="dash-ikm-category" class="text-2xl font-bold text-emerald-600">-</div>
+                    <div id="dash-ikm-grade" class="text-xs text-slate-500 pt-1 border-t border-slate-100">Mutu Kinerja: -</div>
+                </div>
+
+                <!-- Card Total Responden -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <span class="text-xs uppercase font-semibold text-slate-500">Total Responden</span>
+                    <div id="dash-total-responden" class="text-4xl font-extrabold text-slate-900">0</div>
+                    <div class="text-xs text-slate-500 pt-1 border-t border-slate-100">Orang Tua, Siswa, Guru & Publik</div>
+                </div>
+
+                <!-- Card Persentase Kepuasan -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <span class="text-xs uppercase font-semibold text-slate-500">Persentase Puas</span>
+                    <div id="dash-satisfaction-pct" class="text-4xl font-extrabold text-purple-600">0%</div>
+                    <div class="text-xs text-slate-500 pt-1 border-t border-slate-100">Target Pelayanan Prima &gt; 80%</div>
+                </div>
+
+            </div>
+
+            <!-- Grafik Hasil Survei & Analisis Indikator -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Bar Chart: Average Score per Indicator -->
+                <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="font-bold text-slate-900 text-lg flex items-center justify-between">
+                        <span>📊 Grafik Nilai Per Indikator Pelayanan</span>
+                        <span class="text-xs font-normal text-slate-500">(Skala 1 - 4)</span>
+                    </h3>
+                    <div class="h-72 relative">
+                        <canvas id="chartIndicators"></canvas>
+                    </div>
+                </div>
+
+                <!-- Pie Chart: Distribution of Respondents -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="font-bold text-slate-900 text-lg">👥 Komposisi Responden</h3>
+                    <div class="h-72 relative flex items-center justify-center">
+                        <canvas id="chartResponden"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analisis Per Indikator (Kelebihan & Area Perbaikan) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-6 space-y-3">
+                    <div class="flex items-center gap-2 text-emerald-800 font-bold text-base">
+                        <span class="text-2xl">🌟</span> Indikator Terbaik (Kelebihan Layanan)
+                    </div>
+                    <div id="best-indicator-box" class="text-sm text-emerald-900 leading-relaxed font-medium">
+                        Memuat data...
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-6 space-y-3">
+                    <div class="flex items-center gap-2 text-amber-800 font-bold text-base">
+                        <span class="text-2xl">⚠️</span> Indikator Perlu Perbaikan (Tindak Lanjut)
+                    </div>
+                    <div id="worst-indicator-box" class="text-sm text-amber-900 leading-relaxed font-medium">
+                        Memuat data...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daftar Saran Masyarakat -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex justify-between items-center border-b border-slate-200 pb-4">
+                    <h3 class="font-bold text-slate-900 text-lg flex items-center gap-2">
+                        <span>💬</span> Daftar Saran & Masukan Masyarakat
+                    </h3>
+                    <span id="saran-count" class="text-xs px-3 py-1 bg-slate-100 rounded-full font-semibold text-slate-600">0 Masukan</span>
+                </div>
+                <div id="saranListContainer" class="space-y-3 max-h-80 overflow-y-auto custom-scrollbar pr-2">
+                    <!-- Dynamic Suggestion Items -->
+                </div>
+            </div>
+
+            <!-- Program Tindak Lanjut Sekolah -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="border-b border-slate-200 pb-4">
+                    <h3 class="font-bold text-slate-900 text-lg flex items-center gap-2">
+                        <span>🛠️</span> Program Tindak Lanjut Perbaikan Layanan Sekolah
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-1">Rencana aksi konkret UPTD SPF SMP NEGERI 3 Makassar dalam menjawab evaluasi dan saran masyarakat.</p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 uppercase font-semibold">
+                                <th class="p-3 border-b">No</th>
+                                <th class="p-3 border-b">Indikator Target</th>
+                                <th class="p-3 border-b">Program / Aksi Tindak Lanjut</th>
+                                <th class="p-3 border-b">Target Waktu</th>
+                                <th class="p-3 border-b">Penanggung Jawab</th>
+                                <th class="p-3 border-b">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tindakLanjutTableBody" class="divide-y divide-slate-200 text-slate-700">
+                            <!-- Populated dynamically JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Riwayat Survei Tiap Semester / Tahun -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <h3 class="font-bold text-slate-900 text-lg flex items-center gap-2">
+                    <span>📜</span> Riwayat Capaian IKM Tiap Semester
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1">
+                        <div class="text-xs font-semibold text-slate-500">Semester Ganjil 2025/2026</div>
+                        <div class="text-2xl font-bold text-slate-800">82.40 <span class="text-xs font-normal text-emerald-600">(Baik)</span></div>
+                        <div class="text-xs text-slate-500">Responden: 110 orang</div>
+                    </div>
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1">
+                        <div class="text-xs font-semibold text-slate-500">Semester Genap 2025/2026</div>
+                        <div class="text-2xl font-bold text-slate-800">85.60 <span class="text-xs font-normal text-emerald-600">(Sangat Baik)</span></div>
+                        <div class="text-xs text-slate-500">Responden: 145 orang</div>
+                    </div>
+                    <div class="p-4 rounded-xl border border-brand-200 bg-brand-50/50 space-y-1">
+                        <div class="text-xs font-semibold text-brand-700">Semester Ganjil 2026/2027 (Berjalan)</div>
+                        <div id="hist-current-ikm" class="text-2xl font-bold text-brand-700">88.25 <span class="text-xs font-normal text-emerald-600">(Sangat Baik)</span></div>
+                        <div id="hist-current-resp" class="text-xs text-brand-600">Responden: -</div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p>© 2026 UPTD SPF SMP NEGERI 3 Makassar. Hak Cipta Dilindungi Undang-Undang.</p>
+            <p>Sistem Informasi Survei Kepuasan Masyarakat (SKM) Penyelenggaraan Pendidikan Kota Makassar</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Modal Container -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 max-w-sm bg-slate-900 text-white p-4 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-700 pointer-events-none">
+        <span id="toastIcon" class="text-2xl">✅</span>
+        <div>
+            <h4 id="toastTitle" class="font-bold text-sm">Pesan System</h4>
+            <p id="toastMessage" class="text-xs text-slate-300">Deskripsi notifikasi...</p>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Application Logic -->
+    <script>
+
+        // 9 Questions Specification matching standard PermenPANRB 14/2017
+        const SURVEY_QUESTIONS = [
+            {
+                id: 'q1',
+                title: '1. Kesesuaian Persyaratan Pelayanan',
+                text: 'Bagaimana pendapat Bpk/Ibu tentang kesesuaian persyaratan pelayanan yang harus dipenuhi dengan persyaratan pelayanan yang diinformasikan/dipublikasikan?',
+                options: [
+                    { label: 'Tidak sesuai', points: 1 },
+                    { label: 'Kurang sesuai', points: 2 },
+                    { label: 'Sesuai', points: 3 },
+                    { label: 'Sangat sesuai', points: 4 }
+                ]
+            },
+            {
+                id: 'q2',
+                title: '2. Kemudahan Prosedur Pelayanan',
+                text: 'Bagaimana pendapat Bpk/Ibu tentang kemudahan prosedur pelayanan untuk mendapatkan layanan?',
+                options: [
+                    { label: 'Tidak mudah', points: 1 },
+                    { label: 'Kurang mudah', points: 2 },
+                    { label: 'Mudah', points: 3 },
+                    { label: 'Sangat mudah', points: 4 }
+                ]
+            },
+            {
+                id: 'q3',
+                title: '3. Jangka Waktu Penyelesaian',
+                text: 'Bagaimana pendapat Bpk/Ibu tentang kesesuaian jangka waktu penyelesaian pelayanan dengan yang diinformasikan?',
+                options: [
+                    { label: 'Tidak cepat', points: 1 },
+                    { label: 'Kurang cepat', points: 2 },
+                    { label: 'Cepat', points: 3 },
+                    { label: 'Sangat cepat', points: 4 }
+                ]
+            },
+            {
+                id: 'q4',
+                title: '4. Kesesuaian Biaya / Tarif',
+                text: 'Bagaimana pendapat Bpk/Ibu tentang kesesuaian biaya/tarif yang dibayarkan dengan yang diinformasikan?',
+                options: [
+                    { label: 'Tidak sesuai', points: 1 },
+                    { label: 'Kurang sesuai', points: 2 },
+                    { label: 'Sesuai', points: 3 },
+                    { label: 'Sangat sesuai', points: 4 }
+                ]
+            },
+            {
+                id: 'q5',
+                title: '5. Kesesuaian Produk Pelayanan',
+                text: 'Bagaimana pendapat Bpk/Ibu tentang kesesuaian produk pelayanan antara yang tercantum dalam standar pelayanan dengan hasil yang diberikan?',
+                options: [
+                    { label: 'Tidak sesuai', points: 1 },
+                    { label: 'Kurang sesuai', points: 2 },
+                    { label: 'Sesuai', points: 3 },
+                    { label: 'Sangat sesuai', points: 4 }
+                ]
+            },
+            {
+                id: 'q6',
+                title: '6. Kompetensi / Kemampuan Petugas',
+                text: 'Bagaimana pendapat Bpk/Ibu tentang kompetensi/kemampuan petugas dalam pelayanan?',
+                options: [
+                    { label: 'Tidak kompeten', points: 1 },
+                    { label: 'Kurang kompeten', points: 2 },
+                    { label: 'Kompeten', points: 3 },
+                    { label: 'Sangat kompeten', points: 4 }
+                ]
+            },
+            {
+                id: 'q7',
+                title: '7. Perilaku Petugas (Kesopanan & Keramahan)',
+                text: 'Bagaimana pendapat Bpk/Ibu tentang perilaku petugas dalam pelayanan terkait kesopanan dan keramahan?',
+                options: [
+                    { label: 'Tidak sopan dan ramah', points: 1 },
+                    { label: 'Kurang sopan dan ramah', points: 2 },
+                    { label: 'Sopan dan ramah', points: 3 },
+                    { label: 'Sangat sopan dan ramah', points: 4 }
+                ]
+            },
+            {
+                id: 'q8',
+                title: '8. Kualitas Sarana dan Prasarana',
+                text: 'Bagaimana pendapat Bpk/Ibu tentang kualitas sarana dan prasarana?',
+                options: [
+                    { label: 'Buruk', points: 1 },
+                    { label: 'Cukup', points: 2 },
+                    { label: 'Baik', points: 3 },
+                    { label: 'Sangat baik', points: 4 }
+                ]
+            },
+            {
+                id: 'q9',
+                title: '9. Penanganan Pengaduan Pengguna Layanan',
+                text: 'Bagaimana pendapat Bpk/Ibu tentang penanganan pengaduan pengguna layanan?',
+                options: [
+                    { label: 'Tidak ada', points: 1 },
+                    { label: 'Ada tetapi tidak berfungsi', points: 2 },
+                    { label: 'Berfungsi kurang maksimal', points: 3 },
+                    { label: 'Dikelola dengan baik', points: 4 }
+                ]
+            }
+        ];
+
+        // Default Action Plan Program for School
+        const ACTION_PLAN_DATA = [
+            {
+                no: 1,
+                indicator: 'Sarana & Prasarana',
+                program: 'Peremajaan fasilitas ruang tunggu pelayanan & optimalisasi Wi-Fi area publik sekolah',
+                time: 'Okt - Nov 2026',
+                pic: 'Wakasek Sarpras & Tim IT',
+                status: 'Sedang Berjalan'
+            },
+            {
+                no: 2,
+                indicator: 'Penanganan Pengaduan',
+                program: 'Pengembangan Layanan Aduan QR Code & Response Time Maksimal 1x24 Jam',
+                time: 'Agustus 2026',
+                pic: 'Tim Humas & Pengaduan',
+                status: 'Selesai'
+            },
+            {
+                no: 3,
+                indicator: 'Kemudahan Prosedur',
+                program: 'Digitalisasi Layanan Administrasi Siswa (Surat Ket. Aktif & Legalisir Online)',
+                time: 'September 2026',
+                pic: 'Kepala Tata Usaha',
+                status: 'Selesai'
+            },
+            {
+                no: 4,
+                indicator: 'Perilaku & Pelayanan',
+                program: 'Bimtek Senyum, Sapa, Salam, Sopan, Santun (5S) bagi seluruh Petugas PTSP Sekolah',
+                time: 'Desember 2026',
+                pic: 'Kepala UPTD SPF',
+                status: 'Rencana'
+            }
+        ];
+
+        // Initial In-Memory State Database
+        let surveyResponses = [];
+        let chartIndicatorsInstance = null;
+        let chartRespondenInstance = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // Set auto current date & time on form
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const mins = String(now.getMinutes()).padStart(2, '0');
+
+            document.getElementById('inputTanggal').value = `${year}-${month}-${day}`;
+            document.getElementById('inputJam').value = `${hours}:${mins}`;
+
+            // Render survey questions
+            renderQuestionsForm();
+
+            // Load sample responses so charts look rich out-of-the-box
+            seedSampleData();
+        });
+
+        // Toggle Mobile Navigation Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Switch Main Tabs
+        function switchTab(tabName) {
+            document.getElementById('section-beranda').classList.add('hidden');
+            document.getElementById('section-survei').classList.add('hidden');
+            document.getElementById('section-refleksi').classList.add('hidden');
+
+            document.getElementById('nav-beranda').classList.remove('active');
+            document.getElementById('nav-survei').classList.remove('active');
+            document.getElementById('nav-refleksi').classList.remove('active');
+
+            if (tabName === 'beranda') {
+                document.getElementById('section-beranda').classList.remove('hidden');
+                document.getElementById('nav-beranda').classList.add('active');
+            } else if (tabName === 'survei') {
+                document.getElementById('section-survei').classList.remove('hidden');
+                document.getElementById('nav-survei').classList.add('active');
+            } else if (tabName === 'refleksi') {
+                document.getElementById('section-refleksi').classList.remove('hidden');
+                document.getElementById('nav-refleksi').classList.add('active');
+                renderDashboard();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Survey Questions inside Form
+        function renderQuestionsForm() {
+            const container = document.getElementById('surveyQuestionsContainer');
+            container.innerHTML = '';
+
+            SURVEY_QUESTIONS.forEach((q, idx) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3';
+                
+                let optionsHTML = '';
+                q.options.forEach((opt) => {
+                    optionsHTML += `
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/50 cursor-pointer transition">
+                            <input type="radio" name="${q.id}" value="${opt.points}" required class="w-4 h-4 text-brand-600 focus:ring-brand-500">
+                            <span class="text-xs sm:text-sm text-slate-700 font-medium">${opt.label}</span>
+                        </label>
+                    `;
+                });
+
+                qCard.innerHTML = `
+                    <div class="font-bold text-slate-900 text-sm sm:text-base">${q.title}</div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${q.text}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2">
+                        ${optionsHTML}
+                    </div>
+                `;
+                container.appendChild(qCard);
+            });
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            // Extract profil data
+            const tanggal = document.getElementById('inputTanggal').value;
+            const jam = document.getElementById('inputJam').value;
+            const kategori = document.getElementById('inputKategori').value;
+            const jkElement = document.querySelector('input[name="inputJK"]:checked');
+            const jk = jkElement ? jkElement.value : '';
+            const usia = parseInt(document.getElementById('inputUsia').value) || 0;
+            const pendidikan = document.getElementById('inputPendidikan').value;
+            const pekerjaan = document.getElementById('inputPekerjaan').value;
+            const layanan = document.getElementById('inputLayanan').value;
+            const saran = document.getElementById('inputSaran').value.trim();
+
+            // Extract questions scores
+            const scores = {};
+            let isAllQuestionsAnswered = true;
+
+            SURVEY_QUESTIONS.forEach(q => {
+                const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+                if (selected) {
+                    scores[q.id] = parseInt(selected.value);
+                } else {
+                    isAllQuestionsAnswered = false;
+                }
+            });
+
+            if (!isAllQuestionsAnswered) {
+                showToast('Peringatan', 'Mohon lengkapi semua jawaban pertanyaan survei!', '⚠️');
+                return;
+            }
+
+            // Determine semester tag
+            const month = parseInt(tanggal.split('-')[1]);
+            const periode = (month >= 7 && month <= 12) ? '2026-GANJIL' : '2027-GENAP';
+
+            const newResponse = {
+                id: 'RESP-' + Date.now(),
+                tanggal,
+                jam,
+                kategori,
+                jk,
+                usia,
+                pendidikan,
+                pekerjaan,
+                layanan,
+                scores,
+                saran,
+                periode
+            };
+
+            // Add response to array
+            surveyResponses.unshift(newResponse);
+
+            // Reset form
+            document.getElementById('skmForm').reset();
+            const now = new Date();
+            document.getElementById('inputTanggal').value = now.toISOString().split('T')[0];
+            document.getElementById('inputJam').value = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+            showToast('Terima Kasih!', 'Survei berhasil dikirim. Penilaian Anda telah tercatat.', '🎉');
+            
+            // Update quick stats & switch to refleksi
+            updateQuickStats();
+            setTimeout(() => {
+                switchTab('refleksi');
+            }, 1200);
+        }
+
+        // Show Custom Toast Banner
+        function showToast(title, message, icon = '✅') {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastTitle').innerText = title;
+            document.getElementById('toastMessage').innerText = message;
+            document.getElementById('toastIcon').innerText = icon;
+
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3500);
+        }
+
+
+        // Seed Sample Data for initial realistic demo display
+        function seedSampleData() {
+            const sampleKategori = ['Orang Tua/Wali', 'Peserta Didik', 'Guru/Tendik', 'Alumni', 'Masyarakat Umum'];
+            const sampleLayanan = ['PPDB', 'Konsultasi Belajar', 'Legalisir Ijazah', 'Surat Keterangan', 'Sarana Prasarana Sekolah'];
+            const sampleSaranList = [
+                'Layanan administrasi di sekolah sudah sangat cepat dan ramah. Tingkatkan terus!',
+                'Mohon pendingin ruangan (Kipas/AC) di ruang tunggu pelayanan ditambahkan agar pengunjung lebih nyaman.',
+                'Prosedur surat pendaftaran online sangat membantu orang tua. Terima kasih SMPN 3 Makassar.',
+                'Petugas tata usaha sangat kompeten dan membantu proses pengurusan mutasi.',
+                'Akses informasi kegiatan sekolah melalui media sosial sudah bagus, mohon update website berkala.',
+                'Penanganan komplain sangat responsif, masukan kami langsung ditindaklanjuti.'
+            ];
+
+            const initialData = [];
+            for (let i = 1; i <= 32; i++) {
+                const randomKat = sampleKategori[Math.floor(Math.random() * sampleKategori.length)];
+                const scores = {};
+                SURVEY_QUESTIONS.forEach(q => {
+                    // Random point mostly 3 (Sesuai/Mudah) and 4 (Sangat)
+                    const randVal = Math.random();
+                    scores[q.id] = randVal > 0.85 ? 2 : (randVal > 0.45 ? 4 : 3);
+                });
+
+                initialData.push({
+                    id: 'SEED-' + i,
+                    tanggal: '2026-08-' + String((i % 25) + 1).padStart(2, '0'),
+                    jam: '09:' + String((i * 3) % 60).padStart(2, '0'),
+                    kategori: randomKat,
+                    jk: i % 2 === 0 ? 'Perempuan' : 'Laki-Laki',
+                    usia: 20 + (i % 30),
+                    pendidikan: i % 3 === 0 ? 'S1' : (i % 2 === 0 ? 'SMA' : 'SMP'),
+                    pekerjaan: i % 4 === 0 ? 'PNS' : 'SWASTA',
+                    layanan: sampleLayanan[i % sampleLayanan.length],
+                    scores: scores,
+                    saran: i % 5 === 0 ? sampleSaranList[i % sampleSaranList.length] : '',
+                    periode: '2026-GANJIL'
+                });
+            }
+
+            surveyResponses = initialData;
+            updateQuickStats();
+            if (!document.getElementById('section-refleksi').classList.contains('hidden')) {
+                renderDashboard();
+            }
+            showToast('Sample Data', '32 Data survei awal berhasil dimuat.', '📊');
+        }
+
+        // Calculate IKM Stats according to PermenPANRB 14/2017 standard formula
+        function calculateIKM(dataset) {
+            if (!dataset || dataset.length === 0) {
+                return {
+                    totalResponden: 0,
+                    ikmScore: 0,
+                    category: 'Belum Ada Data',
+                    grade: '-',
+                    satisfactionPct: 0,
+                    indicatorAverages: SURVEY_QUESTIONS.map(q => ({ id: q.id, title: q.title, avg: 0 }))
+                };
+            }
+
+            const totalResp = dataset.length;
+            const indicatorAverages = SURVEY_QUESTIONS.map(q => {
+                const sum = dataset.reduce((acc, r) => acc + (r.scores[q.id] || 0), 0);
+                const avg = sum / totalResp;
+                return {
+                    id: q.id,
+                    title: q.title,
+                    avg: parseFloat(avg.toFixed(2))
+                };
+            });
+
+            // Overall Average Indicator Score (Scale 1 to 4)
+            const overallAvg = indicatorAverages.reduce((acc, curr) => acc + curr.avg, 0) / SURVEY_QUESTIONS.length;
+            
+            // PermenPANRB Conversion Multiplier = 25 (Scale 25 to 100)
+            const ikmScore = parseFloat((overallAvg * 25).toFixed(2));
+
+            // Quality Rating Category Definition
+            let category = '';
+            let grade = '';
+            if (ikmScore >= 88.31) {
+                category = 'Sangat Baik';
+                grade = 'A (Sangat Baik)';
+            } else if (ikmScore >= 76.61) {
+                category = 'Baik';
+                grade = 'B (Baik)';
+            } else if (ikmScore >= 65.00) {
+                category = 'Kurang Baik';
+                grade = 'C (Kurang Baik)';
+            } else {
+                category = 'Tidak Baik';
+                grade = 'D (Tidak Baik)';
+            }
+
+            // Satisfaction Percentage (Percentage of ratings >= 3)
+            let totalAnswers = totalResp * SURVEY_QUESTIONS.length;
+            let satisfiedCount = 0;
+            dataset.forEach(r => {
+                Object.values(r.scores).forEach(score => {
+                    if (score >= 3) satisfiedCount++;
+                });
+            });
+            const satisfactionPct = Math.round((satisfiedCount / totalAnswers) * 100);
+
+            return {
+                totalResponden: totalResp,
+                ikmScore,
+                category,
+                grade,
+                satisfactionPct,
+                indicatorAverages
+            };
+        }
+
+        // Update Quick Stats in Beranda
+        function updateQuickStats() {
+            const stats = calculateIKM(surveyResponses);
+            document.getElementById('stat-total-responden').innerText = stats.totalResponden + ' Orang';
+            document.getElementById('stat-ikm-score').innerText = stats.ikmScore;
+            document.getElementById('stat-ikm-category').innerText = 'Kategori: ' + stats.category;
+            document.getElementById('stat-satisfaction-pct').innerText = stats.satisfactionPct + '%';
+
+            // Update history widget
+            document.getElementById('hist-current-ikm').innerHTML = `${stats.ikmScore} <span class="text-xs font-normal text-emerald-600">(${stats.category})</span>`;
+            document.getElementById('hist-current-resp').innerText = `Responden: ${stats.totalResponden} orang`;
+        }
+
+        function renderDashboard() {
+            const filterPeriode = document.getElementById('filterPeriode').value;
+            
+            let filteredResponses = surveyResponses;
+            if (filterPeriode !== 'ALL') {
+                filteredResponses = surveyResponses.filter(r => r.periode === filterPeriode);
+            }
+
+            const stats = calculateIKM(filteredResponses);
+
+            // Update Metric Cards
+            document.getElementById('dash-ikm-score').innerText = stats.ikmScore;
+            document.getElementById('dash-ikm-category').innerText = stats.category;
+            document.getElementById('dash-ikm-grade').innerText = 'Mutu Kinerja: ' + stats.grade;
+            document.getElementById('dash-total-responden').innerText = stats.totalResponden;
+            document.getElementById('dash-satisfaction-pct').innerText = stats.satisfactionPct + '%';
+
+            // Render Indicator Bar Chart
+            renderChartIndicators(stats.indicatorAverages);
+
+            // Render Respondent Pie Chart
+            renderChartResponden(filteredResponses);
+
+            // Render Best & Area for Improvement Indicator Boxes
+            renderIndicatorAnalysis(stats.indicatorAverages);
+
+            // Render Suggestions List
+            renderSuggestionsList(filteredResponses);
+
+            // Render Action Plan Table
+            renderActionPlanTable();
+        }
+
+        // Render Bar Chart for 9 Indicators
+        function renderChartIndicators(indicatorAverages) {
+            const ctx = document.getElementById('chartIndicators').getContext('2d');
+            
+            if (chartIndicatorsInstance) {
+                chartIndicatorsInstance.destroy();
+            }
+
+            const labels = indicatorAverages.map((item, idx) => `U${idx + 1}`);
+            const data = indicatorAverages.map(item => item.avg);
+
+            chartIndicatorsInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Rata-rata Skor Unsur (1-4)',
+                        data: data,
+                        backgroundColor: '#2563eb',
+                        borderRadius: 8,
+                        hoverBackgroundColor: '#1d4ed8'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            min: 1,
+                            max: 4,
+                            ticks: { stepSize: 1 }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                title: function(context) {
+                                    const index = context[0].dataIndex;
+                                    return SURVEY_QUESTIONS[index].title;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Render Respondent Pie Chart
+        function renderChartResponden(dataset) {
+            const ctx = document.getElementById('chartResponden').getContext('2d');
+            if (chartRespondenInstance) {
+                chartRespondenInstance.destroy();
+            }
+
+            const counts = {};
+            dataset.forEach(r => {
+                counts[r.kategori] = (counts[r.kategori] || 0) + 1;
+            });
+
+            const labels = Object.keys(counts);
+            const data = Object.values(counts);
+
+            chartRespondenInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels.length ? labels : ['Belum Ada Data'],
+                    datasets: [{
+                        data: data.length ? data : [1],
+                        backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#64748b']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 12, font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Render Highlight Analysis
+        function renderIndicatorAnalysis(indicatorAverages) {
+            if (!indicatorAverages || indicatorAverages.length === 0) return;
+
+            const sorted = [...indicatorAverages].sort((a, b) => b.avg - a.avg);
+            const best = sorted[0];
+            const worst = sorted[sorted.length - 1];
+
+            document.getElementById('best-indicator-box').innerHTML = `
+                Indikator <strong>"${best.title}"</strong> memperoleh capaian tertinggi dengan rerata skor <strong>${best.avg} / 4.00</strong>. Kinerja ini perlu dipertahankan dan dijadikan standar operasional sekolah.
+            `;
+
+            document.getElementById('worst-indicator-box').innerHTML = `
+                Indikator <strong>"${worst.title}"</strong> memperoleh skor <strong>${worst.avg} / 4.00</strong>. Indikator ini direkomendasikan menjadi prioritas utama pada program perbaikan mutu pelayanan semester berikutnya.
+            `;
+        }
+
+        // Render List of User Suggestions
+        function renderSuggestionsList(dataset) {
+            const container = document.getElementById('saranListContainer');
+            container.innerHTML = '';
+
+            const suggestions = dataset.filter(r => r.saran && r.saran.trim() !== '');
+            document.getElementById('saran-count').innerText = `${suggestions.length} Masukan`;
+
+            if (suggestions.length === 0) {
+                container.innerHTML = `<div class="text-center py-6 text-slate-400 text-xs italic">Belum ada saran atau masukan tertulis pada periode ini.</div>`;
+                return;
+            }
+
+            suggestions.forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-1.5';
+                el.innerHTML = `
+                    <div class="flex justify-between items-center text-slate-500 font-semibold">
+                        <span>👤 ${item.kategori} (${item.layanan})</span>
+                        <span class="text-[10px] bg-slate-200 px-2 py-0.5 rounded-md text-slate-700">${item.tanggal}</span>
+                    </div>
+                    <p class="text-slate-800 italic leading-relaxed">"${item.saran}"</p>
+                `;
+                container.appendChild(el);
+            });
+        }
+
+        // Render Action Plan Table
+        function renderActionPlanTable() {
+            const tbody = document.getElementById('tindakLanjutTableBody');
+            tbody.innerHTML = '';
+
+            ACTION_PLAN_DATA.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/80 transition';
+                
+                let badgeClass = 'bg-slate-100 text-slate-700';
+                if (row.status === 'Selesai') badgeClass = 'bg-emerald-100 text-emerald-800 font-bold';
+                else if (row.status === 'Sedang Berjalan') badgeClass = 'bg-brand-100 text-brand-800 font-bold animate-pulse';
+
+                tr.innerHTML = `
+                    <td class="p-3 border-b font-medium">${row.no}</td>
+                    <td class="p-3 border-b font-semibold text-slate-900">${row.indicator}</td>
+                    <td class="p-3 border-b">${row.program}</td>
+                    <td class="p-3 border-b whitespace-nowrap text-xs text-slate-600">${row.time}</td>
+                    <td class="p-3 border-b whitespace-nowrap text-xs text-slate-600">${row.pic}</td>
+                    <td class="p-3 border-b whitespace-nowrap">
+                        <span class="px-2.5 py-1 rounded-lg text-xs ${badgeClass}">${row.status}</span>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+    </script>
+</body>
+</html>
